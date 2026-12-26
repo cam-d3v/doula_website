@@ -1,18 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { FAQ_INTRO, FAQ_REMINDER, FAQ_SECTIONS } from '../data/faqContent';
 import { SERVICES_CONTENT } from '../data/siteContent';
 
 const Services: React.FC = () => {
-  const {
-    hero,
-    packagesEyebrow,
-    packagesHeading,
-    packages,
-    whyChoose,
-    faqHeading,
-    faqNote,
-    faqs,
-  } = SERVICES_CONTENT;
+  const { hero, packagesEyebrow, packagesHeading, packages, whyChoose } = SERVICES_CONTENT;
+  const [activeStageId, setActiveStageId] = useState<string>('all');
+
+  const visibleSections =
+    activeStageId === 'all'
+      ? FAQ_SECTIONS
+      : FAQ_SECTIONS.filter((section) => section.id === activeStageId);
 
   return (
     <div className="animate-fade-in">
@@ -152,35 +150,151 @@ const Services: React.FC = () => {
         </div>
       </div>
 
-      {/* FAQ Section */}
-      <div className="py-20 bg-secondary dark:bg-dark">
-        <div className="max-w-[800px] mx-auto px-4">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">
-              {faqHeading}
+      {/* Five Stages of a Flower & FAQ Section */}
+      <section id="faq" className="py-20 bg-secondary dark:bg-dark scroll-mt-24">
+        <div className="max-w-[920px] mx-auto px-4">
+          {/* Intro */}
+          <div className="text-center mb-12">
+            <span className="inline-block text-primary font-bold tracking-wider uppercase text-xs mb-3">
+              Frequently Asked Questions
+            </span>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 dark:text-white mb-4">
+              {FAQ_INTRO.heading}
             </h2>
-            <p className="text-sm text-slate-500 dark:text-slate-400">{faqNote}</p>
+            <p className="text-lg font-serif italic text-primary mb-6">{FAQ_INTRO.lead}</p>
+            <div className="space-y-4 text-slate-600 dark:text-slate-300 text-base leading-relaxed max-w-2xl mx-auto">
+              {FAQ_INTRO.paragraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
           </div>
-          <div className="space-y-4">
-            {faqs.map((faq) => (
-              <details
-                key={faq.q}
-                className="group rounded-xl bg-white dark:bg-dark-surface p-6 [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm"
-              >
-                <summary className="flex items-center justify-between gap-1.5 text-slate-900 dark:text-white font-bold text-lg">
-                  <h3>{faq.q}</h3>
-                  <span className="material-symbols-outlined transition group-open:-rotate-180">
-                    expand_more
-                  </span>
-                </summary>
-                <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300 text-sm">
-                  {faq.a}
-                </p>
-              </details>
+
+          {/* Stage Filter Tabs */}
+          <div
+            className="flex flex-wrap justify-center gap-2 mb-12"
+            role="tablist"
+            aria-label="Filter FAQs by stage"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeStageId === 'all'}
+              onClick={() => setActiveStageId('all')}
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
+                activeStageId === 'all'
+                  ? 'bg-primary text-white shadow-sm'
+                  : 'bg-white dark:bg-dark-surface text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-primary/40'
+              }`}
+            >
+              All Stages
+            </button>
+            {FAQ_SECTIONS.map((section) => {
+              const active = activeStageId === section.id;
+              return (
+                <button
+                  key={section.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveStageId(section.id)}
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
+                    active
+                      ? 'bg-primary text-white shadow-sm'
+                      : 'bg-white dark:bg-dark-surface text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-primary/40'
+                  }`}
+                >
+                  {section.stageNumber ? `${section.stageNumber}. ${section.title}` : section.title}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Stage Sections */}
+          <div className="space-y-12">
+            {visibleSections.map((section) => (
+              <div key={section.id} className="space-y-5">
+                <div className="bg-white/80 dark:bg-dark-surface/80 rounded-2xl p-6 border border-slate-200/70 dark:border-slate-700">
+                  <div className="flex items-start gap-4">
+                    <div className="size-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                      <span className="material-symbols-outlined text-2xl">{section.icon}</span>
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white">
+                        {section.stageNumber
+                          ? `${section.stageNumber}. ${section.title}`
+                          : section.title}
+                        {section.subtitle && (
+                          <span className="text-slate-500 dark:text-slate-400 font-normal">
+                            {' '}
+                            — {section.subtitle}
+                          </span>
+                        )}
+                      </h3>
+                      {section.tagline && (
+                        <p className="text-sm italic text-primary mt-1">{section.tagline}</p>
+                      )}
+                      {section.intro && (
+                        <p className="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                          {section.intro}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  {section.items.map((faq) => (
+                    <details
+                      key={faq.question}
+                      className="group rounded-xl bg-white dark:bg-dark-surface p-6 [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm border border-slate-100 dark:border-slate-800"
+                    >
+                      <summary className="flex items-center justify-between gap-3 text-slate-900 dark:text-white font-bold text-base md:text-lg">
+                        <h4>{faq.question}</h4>
+                        <span className="material-symbols-outlined shrink-0 transition group-open:-rotate-180">
+                          expand_more
+                        </span>
+                      </summary>
+                      <div className="mt-4 space-y-3 leading-relaxed text-slate-600 dark:text-slate-300 text-sm">
+                        {faq.paragraphs.map((paragraph, i) => (
+                          <p key={i}>{paragraph}</p>
+                        ))}
+                        {faq.bullets && (
+                          <ul className="list-disc pl-5 space-y-1.5">
+                            {faq.bullets.map((bullet) => (
+                              <li key={bullet}>{bullet}</li>
+                            ))}
+                          </ul>
+                        )}
+                        {faq.closingParagraph && <p>{faq.closingParagraph}</p>}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
+
+          {/* Closing Reminder */}
+          <div className="mt-16 rounded-2xl bg-white dark:bg-dark-surface p-8 md:p-10 text-center border border-primary/20 shadow-sm">
+            <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white mb-4">
+              {FAQ_REMINDER.heading}
+            </h3>
+            <div className="space-y-3 text-slate-600 dark:text-slate-300 text-base leading-relaxed max-w-2xl mx-auto">
+              {FAQ_REMINDER.paragraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+              <p className="font-bold text-slate-900 dark:text-white pt-2">
+                {FAQ_REMINDER.highlight}
+              </p>
+            </div>
+            <p className="mt-6 text-sm text-slate-500 dark:text-slate-400">
+              {FAQ_REMINDER.signOff}
+              <br />
+              <span className="font-semibold text-primary">{FAQ_REMINDER.signature}</span>
+            </p>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

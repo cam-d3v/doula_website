@@ -11,7 +11,7 @@ const About: React.FC = () => {
             <div className="aspect-[4/5] w-full max-w-md mx-auto rounded-t-full rounded-b-[3rem] overflow-hidden shadow-2xl shadow-slate-200 dark:shadow-none border-[6px] border-white dark:border-slate-800 relative z-10">
               <img
                 alt={ABOUT_CONTENT.portraitAlt}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
                 src={ABOUT_CONTENT.portraitUrl}
               />
             </div>
