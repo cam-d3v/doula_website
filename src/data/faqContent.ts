@@ -311,5 +311,5 @@ export const FAQ_REMINDER = {
   ],
   highlight: "Wherever you are in your journey, there's room for you to bloom.",
   signOff: 'With care,',
-  signature: 'New Bloom Doula Collective',
+  signature: 'New Bloom Doula & Co',
 } as const;
