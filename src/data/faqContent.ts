@@ -20,7 +20,7 @@ export const FAQ_INTRO = {
   heading: 'The Five Stages of a Flower & Frequently Asked Questions',
   lead: 'Every mother deserves the space, support, and nourishment to bloom.',
   paragraphs: [
-    "At New Bloom Doula Collective, we understand that motherhood doesn't happen all at once. It's a journey filled with new beginnings, unexpected challenges, beautiful discoveries, and growth. Wherever you are in your journey, we're here to help nurture you along the way.",
+    "At New Bloom Doula & Co, we understand that motherhood doesn't happen all at once. It's a journey filled with new beginnings, unexpected challenges, beautiful discoveries, and growth. Wherever you are in your journey, we're here to help nurture you along the way.",
     "Whether you're preparing for your baby's arrival, navigating those tender first weeks at home, or finding your rhythm as a family, we hope these answers bring you a little comfort and clarity.",
     'Like a flower, every mother grows in her own time. These five stages are a gentle reflection of that journey, not milestones you need to reach in a particular order. There is no timeline for blooming.',
   ],
