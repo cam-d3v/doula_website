@@ -67,10 +67,20 @@ const Services: React.FC = () => {
                   <div className="mb-6">
                     <div className="flex justify-between items-start gap-3 mb-2">
                       <div>
-                        <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white">
-                          {pkg.name}
-                        </h3>
-                        <p className="text-sm font-medium text-primary">{pkg.subtitle}</p>
+                        <div className="flex items-center gap-2.5">
+                          <span
+                            className={`size-6 rounded-md flex items-center justify-center shrink-0 ${pkg.iconWrapperClass}`}
+                            aria-hidden="true"
+                          >
+                            <span className="material-symbols-outlined text-[16px] leading-none">
+                              {pkg.icon}
+                            </span>
+                          </span>
+                          <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white leading-tight">
+                            {pkg.name}
+                          </h3>
+                        </div>
+                        <p className="text-sm font-medium text-primary mt-0.5">{pkg.subtitle}</p>
                       </div>
                       {pkg.badge && (
                         <span
