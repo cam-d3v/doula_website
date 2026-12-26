@@ -176,6 +176,8 @@ export const SERVICES_CONTENT = {
     {
       name: 'Daffodil',
       subtitle: 'Daytime Postpartum Care',
+      icon: 'sunny',
+      iconWrapperClass: 'bg-amber-100 dark:bg-amber-900/20 text-amber-600',
       badge: null,
       badgeClass: '',
       price: '$40',
@@ -197,6 +199,8 @@ export const SERVICES_CONTENT = {
     {
       name: 'The Lotus',
       subtitle: 'First Day Home Welcome',
+      icon: 'spa',
+      iconWrapperClass: 'bg-fuchsia-100 dark:bg-fuchsia-900/20 text-primary',
       badge: 'First 48 Hours',
       badgeClass: 'bg-fuchsia-100 text-primary dark:bg-fuchsia-900/40',
       price: '$300',
@@ -218,6 +222,8 @@ export const SERVICES_CONTENT = {
     {
       name: 'Lilies',
       subtitle: 'Overnight Newborn Care',
+      icon: 'bedtime',
+      iconWrapperClass: 'bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600',
       badge: 'Overnight',
       badgeClass: 'bg-slate-800 text-white',
       price: '$45',
@@ -239,6 +245,8 @@ export const SERVICES_CONTENT = {
     {
       name: 'The Blooming Bouquet',
       subtitle: 'Signature Six-Week Care',
+      icon: 'local_florist',
+      iconWrapperClass: 'bg-emerald-100 dark:bg-emerald-900/20 text-emerald-600',
       badge: 'Signature',
       badgeClass: 'bg-primary text-white',
       price: '$6,480',
