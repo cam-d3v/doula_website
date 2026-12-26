@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { NAV_LINKS, SITE_INFO } from '../data/siteContent';
+import { FOOTER_SERVICES, NAV_LINKS, SITE_FEATURES, SITE_INFO } from '../data/siteContent';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -135,26 +135,13 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             <div>
               <h4 className="font-bold text-slate-900 dark:text-white mb-4">Services</h4>
               <ul className="flex flex-col gap-2 text-sm text-slate-500 dark:text-slate-400">
-                <li>
-                  <Link to="/services" className="hover:text-primary transition-colors">
-                    Overnight Care
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/services" className="hover:text-primary transition-colors">
-                    Daytime Support
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/services" className="hover:text-primary transition-colors">
-                    Lactation Guidance
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/services" className="hover:text-primary transition-colors">
-                    Virtual Consults
-                  </Link>
-                </li>
+                {FOOTER_SERVICES.map((service) => (
+                  <li key={service.label}>
+                    <Link to={service.to} className="hover:text-primary transition-colors">
+                      {service.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
             <div>
@@ -162,14 +149,16 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
               <ul className="flex flex-col gap-2 text-sm text-slate-500 dark:text-slate-400">
                 <li>
                   <Link to="/about" className="hover:text-primary transition-colors">
-                    About Me
+                    About Charlene
                   </Link>
                 </li>
-                <li>
-                  <Link to="/contact" className="hover:text-primary transition-colors">
-                    Testimonials
-                  </Link>
-                </li>
+                {SITE_FEATURES.showTestimonials && (
+                  <li>
+                    <Link to="/" className="hover:text-primary transition-colors">
+                      Testimonials
+                    </Link>
+                  </li>
+                )}
                 <li>
                   <Link to="/services" className="hover:text-primary transition-colors">
                     FAQ
@@ -186,16 +175,26 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
               <h4 className="font-bold text-slate-900 dark:text-white mb-4">Contact</h4>
               <ul className="flex flex-col gap-3 text-sm text-slate-500 dark:text-slate-400">
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-base">mail</span>{' '}
-                  {SITE_INFO.email}
+                  <span className="material-symbols-outlined text-base">mail</span>
+                  <a
+                    href={`mailto:${SITE_INFO.email}`}
+                    className="hover:text-primary transition-colors break-all"
+                  >
+                    {SITE_INFO.email}
+                  </a>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-base">call</span>{' '}
-                  {SITE_INFO.phone}
+                  <span className="material-symbols-outlined text-base">call</span>
+                  <a
+                    href={SITE_INFO.phoneHref}
+                    className="hover:text-primary transition-colors"
+                  >
+                    {SITE_INFO.phone}
+                  </a>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-base">location_on</span>{' '}
-                  {SITE_INFO.location}
+                  <span className="material-symbols-outlined text-base">location_on</span>
+                  <span>{SITE_INFO.location}</span>
                 </li>
               </ul>
             </div>

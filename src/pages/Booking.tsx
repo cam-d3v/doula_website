@@ -365,7 +365,7 @@ const Booking: React.FC = () => {
                       value={formData.location}
                       type="text"
                       className="form-input rounded-lg border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 text-slate-900 dark:text-white focus:border-primary focus:ring-primary"
-                      placeholder="e.g. Portland"
+                      placeholder={BOOKING_CONTENT.locationPlaceholder}
                     />
                   </div>
                 </div>

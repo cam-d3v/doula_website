@@ -3,7 +3,16 @@ import { Link } from 'react-router-dom';
 import { SERVICES_CONTENT } from '../data/siteContent';
 
 const Services: React.FC = () => {
-  const { hero, packagesEyebrow, packagesHeading, packages, whyChoose, faqs } = SERVICES_CONTENT;
+  const {
+    hero,
+    packagesEyebrow,
+    packagesHeading,
+    packages,
+    whyChoose,
+    faqHeading,
+    faqNote,
+    faqs,
+  } = SERVICES_CONTENT;
 
   return (
     <div className="animate-fade-in">
@@ -23,7 +32,7 @@ const Services: React.FC = () => {
 
       {/* Pricing Cards */}
       <div className="py-20 px-4 bg-secondary dark:bg-dark">
-        <div className="max-w-[1280px] mx-auto">
+        <div className="max-w-[1100px] mx-auto">
           <div className="text-center mb-12">
             <h3 className="text-primary font-bold tracking-wider uppercase text-sm mb-2">
               {packagesEyebrow}
@@ -33,13 +42,13 @@ const Services: React.FC = () => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {packages.map((pkg) => (
               <div
                 key={pkg.name}
                 className={
                   pkg.featured
-                    ? 'flex flex-col rounded-2xl bg-white dark:bg-dark-surface p-8 shadow-md hover:shadow-xl transition-all border-2 border-primary relative overflow-hidden transform md:-translate-y-4'
+                    ? 'flex flex-col rounded-2xl bg-white dark:bg-dark-surface p-8 shadow-md hover:shadow-xl transition-all border-2 border-primary relative overflow-hidden'
                     : 'flex flex-col rounded-2xl bg-white dark:bg-dark-surface p-8 shadow-sm hover:shadow-xl transition-all border border-slate-200 dark:border-slate-700'
                 }
               >
@@ -47,19 +56,22 @@ const Services: React.FC = () => {
                   <div className="absolute top-0 left-0 w-full h-1 bg-primary" />
                 )}
                 <div className="mb-6">
-                  <div className="flex justify-between items-start mb-2">
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-                      {pkg.name}
-                    </h3>
+                  <div className="flex justify-between items-start gap-3 mb-2">
+                    <div>
+                      <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white">
+                        {pkg.name}
+                      </h3>
+                      <p className="text-sm font-medium text-primary">{pkg.subtitle}</p>
+                    </div>
                     {pkg.badge && (
                       <span
-                        className={`${pkg.badgeClass} text-xs font-bold px-3 py-1 rounded-full`}
+                        className={`${pkg.badgeClass} text-xs font-bold px-3 py-1 rounded-full shrink-0`}
                       >
                         {pkg.badge}
                       </span>
                     )}
                   </div>
-                  <div className="flex items-baseline gap-1">
+                  <div className="flex items-baseline gap-1.5 mt-4">
                     <span className="text-4xl font-black text-slate-900 dark:text-white">
                       {pkg.price}
                     </span>
@@ -67,10 +79,13 @@ const Services: React.FC = () => {
                       {pkg.unit}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-400 mt-1">{pkg.note}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{pkg.note}</p>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                    {pkg.description}
+                  </p>
                 </div>
                 <div className="h-px bg-slate-100 dark:bg-slate-700 w-full mb-6" />
-                <ul className="flex-1 space-y-4 mb-8">
+                <ul className="flex-1 space-y-3.5 mb-8">
                   {pkg.features.map((item) => (
                     <li
                       key={item}
@@ -101,7 +116,7 @@ const Services: React.FC = () => {
             <p className="text-slate-500 dark:text-slate-400">
               Don&apos;t see exactly what you need?{' '}
               <Link to="/contact" className="text-primary font-bold hover:underline">
-                Contact me for a custom package.
+                Contact Charlene for a custom care plan.
               </Link>
             </p>
           </div>
@@ -140,9 +155,12 @@ const Services: React.FC = () => {
       {/* FAQ Section */}
       <div className="py-20 bg-secondary dark:bg-dark">
         <div className="max-w-[800px] mx-auto px-4">
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-10 text-center">
-            Frequently Asked Questions
-          </h2>
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-3">
+              {faqHeading}
+            </h2>
+            <p className="text-sm text-slate-500 dark:text-slate-400">{faqNote}</p>
+          </div>
           <div className="space-y-4">
             {faqs.map((faq) => (
               <details

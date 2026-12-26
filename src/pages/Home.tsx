@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { HOME_CONTENT } from '../data/siteContent';
+import { HOME_CONTENT, SITE_FEATURES } from '../data/siteContent';
 
 const Home: React.FC = () => {
   const { hero, trustBadges, aboutPreview, servicesOverview, testimonials, finalCta } =
@@ -59,11 +59,11 @@ const Home: React.FC = () => {
 
       {/* Trust / Badges */}
       <section className="py-8 bg-white dark:bg-dark-surface border-b border-slate-100 dark:border-slate-800">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-10 flex flex-wrap justify-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-10 flex flex-wrap justify-center gap-8 md:gap-16 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
           {trustBadges.map((badge) => (
             <div
               key={badge.label}
-              className="flex items-center gap-2 font-bold text-lg dark:text-slate-300"
+              className="flex items-center gap-2 font-bold text-base md:text-lg dark:text-slate-300"
             >
               <span className="material-symbols-outlined">{badge.icon}</span> {badge.label}
             </div>
@@ -127,22 +127,25 @@ const Home: React.FC = () => {
               <span className="material-symbols-outlined text-sm">arrow_outward</span>
             </Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {servicesOverview.items.map((service) => (
               <Link
                 key={service.title}
                 to="/services"
-                className="group bg-secondary dark:bg-dark p-8 rounded-2xl border border-slate-100 dark:border-slate-800 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/10 dark:hover:shadow-none transition-all duration-300"
+                className="group bg-secondary dark:bg-dark p-7 rounded-2xl border border-slate-100 dark:border-slate-800 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/10 dark:hover:shadow-none transition-all duration-300 flex flex-col"
               >
                 <div
-                  className={`w-14 h-14 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform ${service.iconWrapperClass}`}
+                  className={`w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform ${service.iconWrapperClass}`}
                 >
                   <span className="material-symbols-outlined text-3xl">{service.icon}</span>
                 </div>
-                <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-3">
+                <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-1">
                   {service.title}
                 </h4>
-                <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-3">
+                  {service.subtitle}
+                </p>
+                <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6 flex-1">
                   {service.description}
                 </p>
                 <span className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">
@@ -154,48 +157,50 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-24 bg-secondary dark:bg-dark">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-10">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
-              {testimonials.heading}
-            </h2>
-            <p className="text-slate-600 dark:text-slate-400">{testimonials.subtitle}</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {testimonials.items.map((item) => (
-              <div
-                key={item.author}
-                className="bg-white dark:bg-dark-surface p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex text-yellow-400 mb-4 text-sm">
-                    {Array.from({ length: 5 }, (_, i) => (
-                      <span key={i} className="material-symbols-outlined fill-current">
-                        star
-                      </span>
-                    ))}
-                  </div>
-                  <p className="text-slate-900 dark:text-gray-200 italic mb-6">{item.quote}</p>
-                </div>
-                <div className="flex items-center gap-4 border-t border-slate-100 dark:border-slate-700 pt-4">
-                  <div
-                    className="w-10 h-10 rounded-full bg-cover bg-center"
-                    style={{ backgroundImage: `url("${item.avatarUrl}")` }}
-                  />
+      {/* Testimonials (hidden until real client testimonials are added) */}
+      {SITE_FEATURES.showTestimonials && testimonials.items.length > 0 && (
+        <section className="py-24 bg-secondary dark:bg-dark">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-10">
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
+                {testimonials.heading}
+              </h2>
+              <p className="text-slate-600 dark:text-slate-400">{testimonials.subtitle}</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {testimonials.items.map((item) => (
+                <div
+                  key={item.author}
+                  className="bg-white dark:bg-dark-surface p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col justify-between"
+                >
                   <div>
-                    <p className="font-bold text-sm text-slate-900 dark:text-white">
-                      {item.author}
-                    </p>
-                    <p className="text-xs text-slate-500">{item.role}</p>
+                    <div className="flex text-yellow-400 mb-4 text-sm">
+                      {Array.from({ length: 5 }, (_, i) => (
+                        <span key={i} className="material-symbols-outlined fill-current">
+                          star
+                        </span>
+                      ))}
+                    </div>
+                    <p className="text-slate-900 dark:text-gray-200 italic mb-6">{item.quote}</p>
+                  </div>
+                  <div className="flex items-center gap-4 border-t border-slate-100 dark:border-slate-700 pt-4">
+                    <div
+                      className="w-10 h-10 rounded-full bg-cover bg-center"
+                      style={{ backgroundImage: `url("${item.avatarUrl}")` }}
+                    />
+                    <div>
+                      <p className="font-bold text-sm text-slate-900 dark:text-white">
+                        {item.author}
+                      </p>
+                      <p className="text-xs text-slate-500">{item.role}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Final CTA */}
       <section className="py-20 px-4">
