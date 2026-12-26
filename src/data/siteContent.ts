@@ -183,6 +183,7 @@ export const SERVICES_CONTENT = {
       note: '4-hour shift minimum ($160/shift)',
       description:
         'Practical, nurturing daytime support so you have space to rest and recover while building confidence in newborn care.',
+      backgroundImageUrl: '/assets/package-daffodil.jpg',
       featured: false,
       ctaLabel: 'Request Daffodil',
       features: [
@@ -203,6 +204,7 @@ export const SERVICES_CONTENT = {
       note: 'One 6-hour shift within 48 hours of coming home',
       description:
         'A calm, organized welcome home coordinated around hospital discharge so your family can settle in with ease.',
+      backgroundImageUrl: '/assets/package-lotus.jpg',
       featured: false,
       ctaLabel: 'Request The Lotus',
       features: [
@@ -223,6 +225,7 @@ export const SERVICES_CONTENT = {
       note: '8-hr shift ($360) or 10-hr shift ($450)',
       description:
         'Rest and recover while your newborn receives attentive overnight care (10 PM–6 AM or 9 PM–7 AM).',
+      backgroundImageUrl: '/assets/package-lilies.jpg',
       featured: false,
       ctaLabel: 'Request Lilies',
       features: [
@@ -243,6 +246,7 @@ export const SERVICES_CONTENT = {
       note: '6 weeks · 3–4 shifts/wk (8-hr min, $45/hr) · First 2 weeks upfront',
       description:
         "Six weeks of consistent, primarily overnight support tailored to your family's rhythm, with flexible daytime shifts available.",
+      backgroundImageUrl: '/assets/package-bouquet.jpg',
       featured: true,
       ctaLabel: 'Request Blooming Bouquet',
       features: [
