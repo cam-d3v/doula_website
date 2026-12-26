@@ -47,65 +47,77 @@ const Services: React.FC = () => {
                 className={
                   pkg.featured
                     ? 'flex flex-col rounded-2xl bg-white dark:bg-dark-surface p-8 shadow-md hover:shadow-xl transition-all border-2 border-primary relative overflow-hidden'
-                    : 'flex flex-col rounded-2xl bg-white dark:bg-dark-surface p-8 shadow-sm hover:shadow-xl transition-all border border-slate-200 dark:border-slate-700'
+                    : 'flex flex-col rounded-2xl bg-white dark:bg-dark-surface p-8 shadow-sm hover:shadow-xl transition-all border border-slate-200 dark:border-slate-700 relative overflow-hidden'
                 }
               >
-                {pkg.featured && (
-                  <div className="absolute top-0 left-0 w-full h-1 bg-primary" />
-                )}
-                <div className="mb-6">
-                  <div className="flex justify-between items-start gap-3 mb-2">
-                    <div>
-                      <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white">
-                        {pkg.name}
-                      </h3>
-                      <p className="text-sm font-medium text-primary">{pkg.subtitle}</p>
-                    </div>
-                    {pkg.badge && (
-                      <span
-                        className={`${pkg.badgeClass} text-xs font-bold px-3 py-1 rounded-full shrink-0`}
-                      >
-                        {pkg.badge}
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex items-baseline gap-1.5 mt-4">
-                    <span className="text-4xl font-black text-slate-900 dark:text-white">
-                      {pkg.price}
-                    </span>
-                    <span className="text-slate-500 dark:text-slate-400 font-medium">
-                      {pkg.unit}
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{pkg.note}</p>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
-                    {pkg.description}
-                  </p>
+                {/* Full-tile flower background at low opacity for legibility */}
+                <div className="absolute inset-0 z-0 pointer-events-none">
+                  <div
+                    className="w-full h-full bg-cover bg-center opacity-25 dark:opacity-15"
+                    style={{ backgroundImage: `url("${pkg.backgroundImageUrl}")` }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-white/85 via-white/60 to-white/25 dark:from-dark-surface/95 dark:via-dark-surface/80 dark:to-dark-surface/55" />
                 </div>
-                <div className="h-px bg-slate-100 dark:bg-slate-700 w-full mb-6" />
-                <ul className="flex-1 space-y-3.5 mb-8">
-                  {pkg.features.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"
-                    >
-                      <span className="material-symbols-outlined text-primary text-xl">
-                        check
+
+                {pkg.featured && (
+                  <div className="absolute top-0 left-0 w-full h-1 bg-primary z-20" />
+                )}
+
+                <div className="relative z-10 flex flex-col flex-1">
+                  <div className="mb-6">
+                    <div className="flex justify-between items-start gap-3 mb-2">
+                      <div>
+                        <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white">
+                          {pkg.name}
+                        </h3>
+                        <p className="text-sm font-medium text-primary">{pkg.subtitle}</p>
+                      </div>
+                      {pkg.badge && (
+                        <span
+                          className={`${pkg.badgeClass} text-xs font-bold px-3 py-1 rounded-full shrink-0`}
+                        >
+                          {pkg.badge}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-baseline gap-1.5 mt-4">
+                      <span className="text-4xl font-black text-slate-900 dark:text-white">
+                        {pkg.price}
                       </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  to="/booking"
-                  className={
-                    pkg.featured
-                      ? 'w-full py-3 rounded-xl bg-primary text-white font-bold text-center hover:bg-primary-hover transition-colors shadow-lg shadow-primary/20 dark:shadow-none'
-                      : 'w-full py-3 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white font-bold text-center hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors'
-                  }
-                >
-                  {pkg.ctaLabel}
-                </Link>
+                      <span className="text-slate-500 dark:text-slate-400 font-medium">
+                        {pkg.unit}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{pkg.note}</p>
+                    <p className="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                      {pkg.description}
+                    </p>
+                  </div>
+                  <div className="h-px bg-slate-200/80 dark:bg-slate-700 w-full mb-6" />
+                  <ul className="flex-1 space-y-3.5 mb-8">
+                    {pkg.features.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-3 text-sm text-slate-800 dark:text-slate-200"
+                      >
+                        <span className="material-symbols-outlined text-primary text-xl">
+                          check
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    to="/booking"
+                    className={
+                      pkg.featured
+                        ? 'w-full py-3 rounded-xl bg-primary text-white font-bold text-center hover:bg-primary-hover transition-colors shadow-lg shadow-primary/20 dark:shadow-none'
+                        : 'w-full py-3 rounded-xl bg-slate-100/90 dark:bg-slate-700 text-slate-900 dark:text-white font-bold text-center hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors'
+                    }
+                  >
+                    {pkg.ctaLabel}
+                  </Link>
+                </div>
               </div>
             ))}
           </div>
