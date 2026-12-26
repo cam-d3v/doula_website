@@ -68,32 +68,28 @@ export const HOME_CONTENT = {
       'Botanical-inspired care packages tailored to nurture maternal recovery and support your growing family.',
     items: [
       {
-        icon: 'sunny',
-        iconWrapperClass: 'bg-amber-100 dark:bg-amber-900/20 text-amber-600',
+        imageUrl: '/assets/package-daffodil.jpg',
         title: 'Daffodil',
         subtitle: 'Daytime Care · $40/hr',
         description:
           'Practical, nurturing daytime support so you have space to rest and recover while building confidence in newborn care.',
       },
       {
-        icon: 'spa',
-        iconWrapperClass: 'bg-fuchsia-100 dark:bg-fuchsia-900/20 text-primary',
+        imageUrl: '/assets/package-lotus.jpg',
         title: 'The Lotus',
         subtitle: 'First Day Home · $300 flat',
         description:
           'A calm, organized 6-hour welcome home within 48 hours of hospital discharge to help your household settle in.',
       },
       {
-        icon: 'bedtime',
-        iconWrapperClass: 'bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600',
+        imageUrl: '/assets/package-lilies.jpg',
         title: 'Lilies',
         subtitle: 'Overnight Care · $45/hr',
         description:
           'Rest and recover while your newborn receives attentive overnight feeding support, soothing, and resettling.',
       },
       {
-        icon: 'local_florist',
-        iconWrapperClass: 'bg-emerald-100 dark:bg-emerald-900/20 text-emerald-600',
+        imageUrl: '/assets/package-bouquet.jpg',
         title: 'The Blooming Bouquet',
         subtitle: 'Six-Week Care · From $6,480',
         description:

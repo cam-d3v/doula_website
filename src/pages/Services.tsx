@@ -68,13 +68,13 @@ const Services: React.FC = () => {
                     <div className="flex justify-between items-start gap-3 mb-2">
                       <div>
                         <div className="flex items-center gap-2.5">
-                          <span
-                            className={`size-6 rounded-md flex items-center justify-center shrink-0 ${pkg.iconWrapperClass}`}
-                            aria-hidden="true"
-                          >
-                            <span className="material-symbols-outlined text-[16px] leading-none">
-                              {pkg.icon}
-                            </span>
+                          <span className="size-6 rounded-md bg-white p-0.5 border border-slate-200/80 dark:border-slate-600 shadow-sm flex items-center justify-center shrink-0 overflow-hidden">
+                            <img
+                              src={pkg.backgroundImageUrl}
+                              alt=""
+                              aria-hidden="true"
+                              className="w-full h-full object-contain"
+                            />
                           </span>
                           <h3 className="text-2xl font-serif font-bold text-slate-900 dark:text-white leading-tight">
                             {pkg.name}
