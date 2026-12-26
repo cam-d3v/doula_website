@@ -12,19 +12,10 @@ const Home: React.FC = () => {
       <section className="relative w-full overflow-hidden">
         <div className="absolute inset-0 z-0">
           <div
-            className="w-full h-full bg-cover bg-center opacity-80"
+            className="w-full h-full bg-cover bg-right md:bg-center"
             style={{ backgroundImage: `url("${hero.backgroundImageUrl}")` }}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-secondary/90 via-secondary/70 to-secondary/30 dark:from-dark/95 dark:to-dark/60" />
-        </div>
-
-        {/* Lotus Flower Decoration */}
-        <div className="absolute right-[-10%] bottom-[-10%] md:right-0 md:bottom-0 w-[300px] md:w-[500px] opacity-80 pointer-events-none z-0 transform rotate-[-15deg]">
-          <img
-            src="/assets/lotus-flower.png"
-            alt="Watercolor Lotus Flower"
-            className="w-full h-auto"
-          />
+          <div className="absolute inset-0 bg-gradient-to-tr from-secondary/90 via-secondary/60 to-secondary/15 dark:from-dark/95 dark:via-dark/70 dark:to-dark/40" />
         </div>
 
         <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-10 py-24 md:py-32 lg:py-40">
@@ -77,7 +68,7 @@ const Home: React.FC = () => {
           <div className="bg-white dark:bg-dark-surface rounded-2xl p-6 md:p-12 shadow-xl shadow-slate-200/50 dark:shadow-none flex flex-col md:flex-row gap-10 items-center">
             <div className="w-full md:w-1/2 aspect-[4/5] md:aspect-square relative rounded-xl overflow-hidden shrink-0 group">
               <div
-                className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                className="w-full h-full bg-cover bg-top transition-transform duration-700 group-hover:scale-105"
                 style={{ backgroundImage: `url("${aboutPreview.imageUrl}")` }}
               />
             </div>

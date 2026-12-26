@@ -45,8 +45,7 @@ export const HOME_CONTENT = {
       "Bringing baby home shouldn't mean doing it all alone. Calm, personalized daytime and overnight postpartum care in The Woodlands, Spring, and The Heights.",
     primaryCta: { label: 'View Services', to: '/services' },
     secondaryCta: { label: "Let's Chat", to: '/contact' },
-    backgroundImageUrl:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuAbsB4OEY-eGXrLq2hDMUqWc4U_muTUBE4W49AimJxgFdXWCAAzwz-jVon4JD1XKDs5pR47jJx9jaxQy1kmDvZ2DmA2c_22u_XDgNeNSzzWzWLpXrGwwmH_TfQyDLa-Pb0MAqViERrdp-xaNYGIEIYArr9woJsbQ0FIxImjCszXI0uAPi1D4Z2NMtngD0SYC1ErkrI0g6lDKV7Ve_awQna4KquFenIUGvph-TYX3O__bXD1iO4ifJ24IgnGFumvWDvphoRmaMpPyFs',
+    backgroundImageUrl: '/assets/hero-mother-baby.png',
   },
   trustBadges: [
     { icon: 'verified', label: 'IDL Certified Postpartum Doula' },
@@ -60,8 +59,7 @@ export const HOME_CONTENT = {
       "After a decade of caring for families in those very first hours, I realized how much moms still need once they leave the hospital. I started this business to be the steady, comforting support I didn't have when I had my daughter—bringing calm, judgment-free newborn care, feeding guidance, and a chance to truly rest right into your home.",
     ],
     ctaLabel: 'Read My Story',
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuBxmMWk97OFtxNGw0bssT-2EMih9NHJjOzyAGYYoLFZFEb7hAGsiiBJuAIbx21S7shwDSZFEt8BMXbmeNRsEAimvtyJJ5W0Wjb80OVc_4TioD-Zwr9mJeL0x_avAHOeFrLtAfW3Dg0ujW6GzR5JELc6tlXIpDhNwLQxYdXaoxu5a8b6rABMHH0BV0g07xE5cLPMGRSzpg-XYhZPKMjM5xQBQsek5M9e_XfLJvaUzbU8BmELwAfUv2ASKvJ8pHYa-JrPs2yiU_ugAgc',
+    imageUrl: '/assets/charlene-portrait.jpg',
   },
   servicesOverview: {
     eyebrow: 'Care Packages',
@@ -126,8 +124,7 @@ export const ABOUT_CONTENT = {
   eyebrow: 'Hello & Welcome',
   heading: 'Nurturing your transition into parenthood.',
   portraitAlt: 'Charlene R. - Certified Postpartum Doula',
-  portraitUrl:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuBMJWLBDXp-2t3II1NPYDgwjrYLlG0Z1sLD94SWUtgh8coiaSbteML7TqPpeebQRked_V-6UTlamzawc8xv4G9sVO-atKgEjSaZaOCy16Haxpgvzm1PEjCzsoTurYzHJvuKl3NYzFnKkr29vNg4jTJWJbf9kxUS7FmSsQzzp2anztkf3V9RmtqVRYHynf12idIqYfDYidMv0msHcVXGv_lTXPzv-IoR3SHSs2bWKlk0UXYg4gaelVRyrM7q7ajVgBDRgEQ80UwWJbk',
+  portraitUrl: '/assets/charlene-portrait.jpg',
   bioParagraphs: [
     "I'm Charlene R., a certified nursing assistant and IDL-certified postpartum doula serving growing families in The Woodlands, Spring, and The Heights.",
     "With 10 years of experience on the hospital postpartum unit—where I still work part-time—I saw firsthand how much support mothers still need once they head home. I founded New Bloom Doula & Co to be the steady, comforting village I didn't have when I had my daughter, helping your whole household rest, recover, and find its rhythm.",
@@ -279,27 +276,6 @@ export const SERVICES_CONTENT = {
       },
     ],
   },
-  // Placeholder FAQs — Charlene will provide her final FAQ list in the next pass.
-  faqHeading: 'Frequently Asked Questions',
-  faqNote: 'More detailed FAQs coming soon — feel free to reach out directly with any questions.',
-  faqs: [
-    {
-      q: 'What areas do you serve?',
-      a: 'New Bloom Doula & Co serves families in The Woodlands, Spring, and The Heights in the Greater Houston area. Reach out if you live nearby and would like to check availability.',
-    },
-    {
-      q: 'When should I book postpartum care?',
-      a: 'Many families reach out during their second or third trimester to reserve availability around their due date, though last-minute openings are sometimes available even after baby arrives.',
-    },
-    {
-      q: 'What is the difference between a postpartum doula and a night nanny?',
-      a: 'A postpartum doula supports both maternal recovery and newborn wellbeing—offering emotional support, feeding guidance, newborn care education, and practical help at home alongside attentive care for your baby.',
-    },
-    {
-      q: 'Can you provide itemized invoices for reimbursement or HSA/FSA?',
-      a: 'Itemized invoices can be provided upon request. Because employer benefits and HSA/FSA rules vary, please confirm eligibility directly with your plan administrator.',
-    },
-  ],
 } as const;
 
 export const BOOKING_CONTENT = {

@@ -160,7 +160,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                   </li>
                 )}
                 <li>
-                  <Link to="/services" className="hover:text-primary transition-colors">
+                  <Link to="/services#faq" className="hover:text-primary transition-colors">
                     FAQ
                   </Link>
                 </li>
